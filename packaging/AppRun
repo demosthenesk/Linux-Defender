@@ -13,6 +13,11 @@ for c in /usr/bin/python3.12 python3.13 python3.12 python3.11 python3.10 python3
     PY="$(command -v "$c")"; break
   fi
 done
+# libxkbcommon and libxkbcommon-x11 share private structures, so both must be of the same
+# version. Use the system's pair, and the bundled pair only where the system has none.
+if [ -n "$PY" ] && ! "$PY" -s -E -c 'import ctypes; ctypes.CDLL("libxkbcommon-x11.so.0")' 2>/dev/null; then
+  export LD_LIBRARY_PATH="$HERE/usr/lib/extra-xkb:$LD_LIBRARY_PATH"
+fi
 if [ -z "$PY" ]; then
   MSG="Linux Defender needs Python 3.9 or newer (sudo apt install python3)."
   echo "$MSG" >&2

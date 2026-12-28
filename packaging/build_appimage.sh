@@ -15,7 +15,8 @@ rm -rf "$APPDIR"; mkdir -p "$APPDIR" "$DEBS" "$OUT"
 echo ">> downloading Ubuntu 24.04 packages (clamav, xcb helpers)"
 PKGS="clamav clamav-daemon clamav-freshclam libclamav12 libmspack0t64 libjson-c5
       libcurl4t64 libnghttp2-14 librtmp1 libssh-4 libpsl5t64 libbrotli1
-      libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-util1 libxkbcommon-x11-0"
+      libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-util1
+      libxcb-shape0 libxkbcommon0 libxkbcommon-x11-0"
 ( cd "$DEBS" && apt-get download $PKGS )
 X="$WORK/extract"; rm -rf "$X"; mkdir -p "$X"
 for d in "$DEBS"/*.deb; do dpkg-deb -x "$d" "$X"; done
@@ -74,9 +75,12 @@ ls "$CA/certs/"*.crt >/dev/null || { echo "ClamAV root certificate missing" >&2;
 echo ">> xcb helper libs for Qt"
 mkdir -p "$APPDIR/usr/lib/extra"
 for lib in libxcb-cursor.so.0* libxcb-icccm.so.4* libxcb-image.so.0* libxcb-keysyms.so.1* \
-           libxcb-render-util.so.0* libxcb-util.so.1* libxkbcommon-x11.so.0*; do
+           libxcb-render-util.so.0* libxcb-util.so.1* libxcb-shape.so.0*; do
   cp -a "$L"/$lib "$APPDIR/usr/lib/extra/"
 done
+# These two must always be of the same version (see AppRun).
+mkdir -p "$APPDIR/usr/lib/extra-xkb"
+cp -a "$L"/libxkbcommon.so.0* "$L"/libxkbcommon-x11.so.0* "$APPDIR/usr/lib/extra-xkb/"
 
 echo ">> application"
 mkdir -p "$APPDIR/usr/lib/linux-defender/app"

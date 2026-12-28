@@ -1,4 +1,4 @@
-# Linux Defender 1.8.5 — free antivirus for Linux
+# Linux Defender 1.8.6 — free antivirus for Linux
 
 Linux Defender is a free desktop antivirus for Linux. It's built on the **ClamAV** detection engine and a Qt 6 interface,
 and ships as a single AppImage for Ubuntu 24.04 and other recent x86_64 distributions (see
@@ -62,11 +62,11 @@ page.
 ## Run
 
 ```bash
-chmod +x Linux_Defender-1.8.5-x86_64.AppImage
-./Linux_Defender-1.8.5-x86_64.AppImage            # GUI
-./Linux_Defender-1.8.5-x86_64.AppImage --tray     # start in the system tray
-./Linux_Defender-1.8.5-x86_64.AppImage --scan ~/Downloads/file.zip
-./Linux_Defender-1.8.5-x86_64.AppImage --quick-scan | --system-scan | --update
+chmod +x Linux_Defender-1.8.6-x86_64.AppImage
+./Linux_Defender-1.8.6-x86_64.AppImage            # GUI
+./Linux_Defender-1.8.6-x86_64.AppImage --tray     # start in the system tray
+./Linux_Defender-1.8.6-x86_64.AppImage --scan ~/Downloads/file.zip
+./Linux_Defender-1.8.6-x86_64.AppImage --quick-scan | --system-scan | --update
 ```
 
 The AppImage contains Qt 6 (PySide6) and ClamAV 1.5 (clamd, freshclam and the ClamAV root certificate used to verify
@@ -146,6 +146,8 @@ tests/             headless UI tests (screenshots, switch layout, switch states,
 
 ## Changes
 
+* **1.8.6** — Fixed a crash at start ("Segmentation fault") on distributions with a newer libxkbcommon than
+  Ubuntu 24.04, such as Ubuntu 26.04.
 * **1.8.5** — *Scan with Linux Defender* for Caja (MATE): in the right-click menu (with caja-actions) and under
   Scripts, for files, folders, several items, or the open folder. Fixed the Files (Nautilus) script, which split
   names containing spaces. Fixed: a scan started from a file manager, the tray or a launcher opened a second copy of
