@@ -1,7 +1,11 @@
 /* Minimal replacement for Qt's bundled libicudata.so.73 (31 MB).
  * Same layout as ICU's own "stubdata" library: a common-data header with an
  * empty table of contents. Qt falls back to its built-in Unicode tables, and
- * ICU's core character properties are compiled into libicuuc itself. */
+ * ICU's core character properties are compiled into libicuuc itself.
+ * Also built with -DICU_DATA=icudt74_dat for the ICU that libxml2, a part of ClamAV, uses. */
+#ifndef ICU_DATA
+#define ICU_DATA icudt73_dat
+#endif
 #include <stdint.h>
 
 typedef struct {
@@ -25,7 +29,7 @@ typedef struct {
 } ICU_Data_Header;
 
 __attribute__((visibility("default")))
-const ICU_Data_Header icudt73_dat = {
+const ICU_Data_Header ICU_DATA = {
     32, 0xda, 0x27,
     { sizeof(UDataInfo), 0, 0 /* little endian */, 0 /* ASCII */, 2, 0,
       {0x54, 0x6f, 0x43, 0x50} /* "ToCP" */, {1, 0, 0, 0}, {0, 0, 0, 0} },

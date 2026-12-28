@@ -1,4 +1,4 @@
-# Linux Defender 1.8.6 — free antivirus for Linux
+# Linux Defender 1.8.7 — free antivirus for Linux
 
 Linux Defender is a free desktop antivirus for Linux. It's built on the **ClamAV** detection engine and a Qt 6 interface,
 and ships as a single AppImage for Ubuntu 24.04 and other recent x86_64 distributions (see
@@ -62,11 +62,11 @@ page.
 ## Run
 
 ```bash
-chmod +x Linux_Defender-1.8.6-x86_64.AppImage
-./Linux_Defender-1.8.6-x86_64.AppImage            # GUI
-./Linux_Defender-1.8.6-x86_64.AppImage --tray     # start in the system tray
-./Linux_Defender-1.8.6-x86_64.AppImage --scan ~/Downloads/file.zip
-./Linux_Defender-1.8.6-x86_64.AppImage --quick-scan | --system-scan | --update
+chmod +x Linux_Defender-1.8.7-x86_64.AppImage
+./Linux_Defender-1.8.7-x86_64.AppImage            # GUI
+./Linux_Defender-1.8.7-x86_64.AppImage --tray     # start in the system tray
+./Linux_Defender-1.8.7-x86_64.AppImage --scan ~/Downloads/file.zip
+./Linux_Defender-1.8.7-x86_64.AppImage --quick-scan | --system-scan | --update
 ```
 
 The AppImage contains Qt 6 (PySide6) and ClamAV 1.5 (clamd, freshclam and the ClamAV root certificate used to verify
@@ -86,14 +86,14 @@ The AppImage is built and tested on **Ubuntu 24.04 (x86_64)**. It has two parts 
 
 * **Interface** (Qt 6.8 / PySide6, bundled): glibc 2.28 or newer, Python 3.9 or newer, and the usual X11 desktop
   libraries. On Wayland desktops it runs through XWayland.
-* **Scan engine and updater** (ClamAV 1.5.4, bundled from Ubuntu 24.04): glibc **2.39** or newer, plus these system
-  libraries: OpenSSL 3, `libxml2.so.2`, `libunistring.so.5`, `libpcre2`, `libsystemd`. This part sets the limit.
+* **Scan engine and updater** (ClamAV 1.5.5, bundled from Ubuntu 24.04): glibc **2.39** or newer, plus these system
+  libraries: OpenSSL 3, `libunistring.so.5`, `libpcre2`, `libsystemd`. This part sets the limit.
 
 | Distribution | Status |
 |---|---|
-| Ubuntu 24.04 and later, its flavours (Ubuntu MATE, Kubuntu, Xubuntu, …), Linux Mint 22.x, Pop!_OS 24.04, Zorin OS 18, elementary OS 8, KDE neon | ✅ Supported (tested on Ubuntu 24.04) |
+| Ubuntu 24.04 and later, its flavours (Ubuntu MATE, Kubuntu, Xubuntu, …), Linux Mint 22.x, Pop!_OS 24.04, Zorin OS 18, elementary OS 8, KDE neon | ✅ Supported (tested on Ubuntu 24.04 and 26.04) |
 | Debian 13, Fedora 40 and later | ✅ Expected to work (not tested) |
-| Arch, Manjaro, openSUSE Tumbleweed | ⚠️ The interface works; the scan engine needs `libxml2.so.2`, which newer libxml2 versions renamed (on Arch: `sudo pacman -S libxml2-legacy`) |
+| Arch, Manjaro, openSUSE Tumbleweed | ✅ Expected to work (not tested) |
 | Ubuntu 22.04, Linux Mint 21, Debian 12, RHEL / Rocky / AlmaLinux 9, Zorin OS 17 | ❌ The interface opens, but scanning and updates don't work (glibc older than 2.39) |
 | Alpine and other musl-based distributions, 32-bit or ARM systems | ❌ Not supported |
 
@@ -146,6 +146,8 @@ tests/             headless UI tests (screenshots, switch layout, switch states,
 
 ## Changes
 
+* **1.8.7** — The scan engine now also starts on distributions without `libxml2.so.2`, such as Ubuntu 26.04: the
+  AppImage carries this library and a few others that not every distribution has. ClamAV is now 1.5.5.
 * **1.8.6** — Fixed a crash at start ("Segmentation fault") on distributions with a newer libxkbcommon than
   Ubuntu 24.04, such as Ubuntu 26.04.
 * **1.8.5** — *Scan with Linux Defender* for Caja (MATE): in the right-click menu (with caja-actions) and under

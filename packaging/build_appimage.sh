@@ -15,6 +15,7 @@ rm -rf "$APPDIR"; mkdir -p "$APPDIR" "$DEBS" "$OUT"
 echo ">> downloading Ubuntu 24.04 packages (clamav, xcb helpers)"
 PKGS="clamav clamav-daemon clamav-freshclam libclamav12 libmspack0t64 libjson-c5
       libcurl4t64 libnghttp2-14 librtmp1 libssh-4 libpsl5t64 libbrotli1
+      libxml2 libicu74 libbz2-1.0 libldap2 libsasl2-2
       libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-util1
       libxcb-shape0 libxkbcommon0 libxkbcommon-x11-0"
 ( cd "$DEBS" && apt-get download $PKGS )
@@ -65,6 +66,13 @@ for lib in libclamav.so.12* libfreshclam.so.4* libmspack.so.0* libjson-c.so.5* l
            libnghttp2.so.14* librtmp.so.1* libssh.so.4* libpsl.so.5* libbrotlidec.so.1* libbrotlicommon.so.1*; do
   cp -a "$L"/$lib "$CA/lib/" 2>/dev/null || true
 done
+# Libraries that newer or other distributions have under another name, or not at all.
+for lib in libxml2.so.2* libicuuc.so.74* libbz2.so.1.0* libldap.so.2* liblber.so.2* libsasl2.so.2*; do
+  cp -a "$L"/$lib "$CA/lib/"
+done
+# libxml2 handles UTF-8 and UTF-16 itself, so ICU's 31 MB of data are left out here too.
+gcc -shared -fPIC -O2 -DICU_DATA=icudt74_dat -Wl,-soname,libicudata.so.74 -o "$CA/lib/libicudata.so.74" \
+  "$SRC/packaging/icustub/icudata_stub.c"
 cp -a "$X/usr/share/doc/clamav/copyright" "$CA/COPYING-clamav" 2>/dev/null || true
 # ClamAV 1.5 verifies signature databases with this root certificate. Without it freshclam and clamd fail with
 # "Invalid certs directory '/etc/clamav/certs/'" on systems that don't have ClamAV installed.
